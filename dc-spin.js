@@ -29,7 +29,7 @@
         want = rest + d * N * .5 + turn; cur += (want - cur) * (hold ? .5 : .24); if (Math.abs(want - cur) < .03) cur = want;
         var still = cur === want && Math.abs(d) < .02 && !hold && !vel && ((Math.round(cur - rest) % N) + N) % N === 0;
         var flip = Math.abs(Math.round((want - rest - d * N * .5) / (N / 2))) % 2, face = (side === 'back') !== (flip === 1) ? 'Back' : 'Front';
-        if (face !== S.face) { S.face = face; var sec = box.closest('.sec'), tag = sec && sec.querySelector('.cap span'); if (tag) tag.textContent = face; }
+        if (face !== S.face) { S.face = face; var sec = box.closest('.sec'), tag = sec && sec.querySelector('.cap span'); if (tag) tag.textContent = location.hostname.indexOf('dirtycash.kr') < 0 ? face : face === 'Back' ? '뒷면' : '앞면'; }
         if (still === on) { on = !still; box.classList.toggle('spinning', on); }
         var f = ((Math.round(cur) % N) + N) % N;
         if (on && f !== shown) { shown = f; g.clearRect(0, 0, cv.width, cv.height); g.drawImage(frames[f], 0, 0);
