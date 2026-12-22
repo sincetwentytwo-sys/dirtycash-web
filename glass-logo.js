@@ -190,7 +190,7 @@ void main(){
       gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, mip ? gl.LINEAR_MIPMAP_LINEAR : gl.LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); }
     function raw(unit, w, h, d) { tex(unit, function () { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, w, h, 0, gl.RGBA, gl.FLOAT, d); }); }
 
-    var S = { canvas: cv, ready: false, seen: true, raf: 0, speed: 1, q: matchMedia('(pointer:coarse)').matches ? 1.5 : 2, n: 0, acc: 0, cy: parseFloat(el.getAttribute('data-cy')) || .63, last: 0, mx: 0, my: 0, tx: 0, ty: 0, dark: 0, bgA: .78 };
+    var S = { canvas: cv, ready: false, seen: true, raf: 0, speed: 1, q: matchMedia('(pointer:coarse)').matches ? 2.25 : 2, n: 0, acc: 0, cy: parseFloat(el.getAttribute('data-cy')) || .63, last: 0, mx: 0, my: 0, tx: 0, ty: 0, dark: 0, bgA: .78 };
     Object.defineProperties(S, { time: { get: function () { return Q.time; }, set: function (v) { Q.time = v; } }, clock: { get: function () { return Q.clock; }, set: function (v) { Q.clock = v; } } });
     S.setBg = function (url) { if (!url) { S.dark = 1; S.draw(S.time, S.clock); return Promise.resolve(); }
       return load(url, !/^(data|blob):/.test(url) && new URL(url, location.href).origin !== location.origin).then(function (im) { tex(3, function () { gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB8, gl.RGB, gl.UNSIGNED_BYTE, im); }, true); S.bgA = im.width / im.height; S.dark = 0; S.draw(S.time, S.clock); }); };
